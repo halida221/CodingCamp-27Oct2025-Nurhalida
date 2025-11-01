@@ -1,0 +1,235 @@
+:root {
+  --bg: #ffffff;
+  --card: #232733;
+  --muted: #98a0b3;
+  --accent: #7c5cff;
+  --accent-2: #9fa8ff;
+  --danger: #ff6b6b;
+  --success: #4ade80;
+  --surface: #111521;
+}
+
+* {
+  box-sizing: border-box
+}
+
+html,
+body {
+  height: 100%
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(1200px 400px at 10% 10%, rgba(124, 92, 255, 0.08), transparent),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.15), transparent 40%),
+    var(--bg);
+  color: #e6eef8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+/* Card */
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Layout */
+.app {
+  width: 100%;
+  max-width: 820px
+}
+
+.header-card {
+  margin-bottom: 18px;
+  padding: 22px;
+  text-align: center;
+  position: relative
+}
+
+.header-card h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-2);
+  text-shadow: 0 2px 12px rgba(124, 92, 255, 0.06)
+}
+
+.todo-form .inputs {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center
+}
+
+.todo-form input[type="text"] {
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.005));
+  color: var(--accent-2);
+  outline: none;
+  font-weight: 500;
+  box-shadow: 0 6px 20px rgba(2, 6, 23, 0.35) inset;
+}
+
+.todo-form input[type="text"]::placeholder {
+  color: var(--muted);
+  font-weight: 400
+}
+
+.todo-form input[type="date"] {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: transparent;
+  color: var(--accent-2)
+}
+
+#add-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: #0b1020;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(124, 92, 255, 0.12);
+}
+
+#add-btn:hover {
+  transform: translateY(-2px)
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px
+}
+
+.btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600
+}
+
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted)
+}
+
+.btn.danger {
+  background: var(--danger);
+  color: #fff
+}
+
+/* Table */
+.list-card {
+  padding: 8px 10px
+}
+
+.todo-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px
+}
+
+.todo-table thead th {
+  text-align: left;
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.00));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03)
+}
+
+.todo-table tbody td {
+  padding: 14px 18px;
+  vertical-align: middle;
+  font-size: 15px;
+  color: var(--accent-2)
+}
+
+.todo-table tbody tr:not(.empty-row) {
+  border-top: 1px solid rgba(255, 255, 255, 0.02)
+}
+
+/* Empty row */
+.empty-row td {
+  color: var(--muted);
+  text-align: center;
+  padding: 28px
+}
+
+/* Status pill and actions */
+.status-pending {
+  color: var(--muted);
+  font-weight: 600
+}
+
+.status-completed {
+  color: var(--success);
+  font-weight: 700
+}
+
+.action-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--muted);
+  margin-right: 8px
+}
+
+.action-btn.complete {
+  border-color: rgba(74, 222, 128, 0.15);
+  color: var(--success)
+}
+
+.action-btn.delete {
+  border-color: rgba(255, 107, 107, 0.12);
+  color: var(--danger)
+}
+
+/* Responsive */
+@media (max-width:740px) {
+  .todo-table {
+    min-width: 0;
+    font-size: 14px
+  }
+
+  .todo-form .inputs {
+    flex-direction: column;
+    gap: 8px
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 8px
+  }
+
+  #add-btn {
+    width: 100%
+  }
+}
+
+/* small hover */
+.todo-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.01)
+}
